@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { AppShell } from '@/components/Layout/AppShell';
 import { SubjectSidebar } from '@/components/Sidebar/SubjectSidebar';
 import { VideoProgressBar } from '@/components/Video/VideoProgressBar';
@@ -7,6 +8,11 @@ import { getCourseById, getLessonProgress } from '@/lib/courseData';
 export default async function SubjectPage({ params }: { params: Promise<{ subjectId: string }> }) {
   const { subjectId } = await params;
   const course = getCourseById(subjectId);
+
+  if (!course) {
+    notFound();
+  }
+
   const progress = getLessonProgress(course);
 
   return (

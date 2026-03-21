@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { getCourseById, getLessonProgress } from '@/lib/courseData';
+import { getFeaturedCourse, getLessonProgress } from '@/lib/courseData';
 import { VideoProgressBar } from '@/components/Video/VideoProgressBar';
 
 export default function ProfilePage() {
-  const course = getCourseById('1');
+  const course = getFeaturedCourse();
   const progress = getLessonProgress(course);
 
   return (

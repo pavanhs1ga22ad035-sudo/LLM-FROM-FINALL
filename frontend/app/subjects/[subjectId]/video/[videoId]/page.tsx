@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { AppShell } from '@/components/Layout/AppShell';
 import { SubjectSidebar } from '@/components/Sidebar/SubjectSidebar';
 import { VideoMeta } from '@/components/Video/VideoMeta';
@@ -12,7 +13,18 @@ export default async function VideoLessonPage({
 }) {
   const { subjectId, videoId } = await params;
   const course = getCourseById(subjectId);
-  const { lesson, section } = getLessonById(course, videoId);
+
+  if (!course) {
+    notFound();
+  }
+
+  const lessonData = getLessonById(course, videoId);
+
+  if (!lessonData) {
+    notFound();
+  }
+
+  const { lesson, section } = lessonData;
   const progress = getLessonProgress(course);
   const lessons = getFlattenedLessons(course);
   const activeIndex = lessons.findIndex((item) => item.id === lesson.id);

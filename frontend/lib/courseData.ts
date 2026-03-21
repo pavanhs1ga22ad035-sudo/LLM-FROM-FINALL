@@ -165,7 +165,11 @@ export function getCourses() {
 }
 
 export function getCourseById(subjectId: string) {
-  return courses.find((course) => course.id === subjectId) ?? courses[0];
+  return courses.find((course) => course.id === subjectId);
+}
+
+export function getFeaturedCourse() {
+  return courses[0];
 }
 
 export function getLessonById(course: Course, lessonId: string) {
@@ -177,8 +181,7 @@ export function getLessonById(course: Course, lessonId: string) {
     }
   }
 
-  const firstSection = course.sections[0];
-  return { lesson: firstSection.lessons[0], section: firstSection };
+  return undefined;
 }
 
 export function getFlattenedLessons(course: Course) {

@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { getCourseById, getFlattenedLessons } from '@/lib/courseData';
+import { getFeaturedCourse, getFlattenedLessons } from '@/lib/courseData';
 
 export default function HomePage() {
-  const course = getCourseById('1');
+  const course = getFeaturedCourse();
   const lessons = getFlattenedLessons(course);
 
   return (
