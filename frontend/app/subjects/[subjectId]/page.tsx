@@ -3,7 +3,13 @@ import { notFound } from 'next/navigation';
 import { AppShell } from '@/components/Layout/AppShell';
 import { SubjectSidebar } from '@/components/Sidebar/SubjectSidebar';
 import { VideoProgressBar } from '@/components/Video/VideoProgressBar';
-import { getCourseById, getLessonProgress } from '@/lib/courseData';
+import { getCourseById, getCourses, getLessonProgress } from '@/lib/courseData';
+
+export function generateStaticParams() {
+  return getCourses().map((course) => ({ subjectId: course.id }));
+}
+
+export const dynamicParams = false;
 
 export default async function SubjectPage({ params }: { params: Promise<{ subjectId: string }> }) {
   const { subjectId } = await params;

@@ -4,7 +4,18 @@ import { SubjectSidebar } from '@/components/Sidebar/SubjectSidebar';
 import { VideoMeta } from '@/components/Video/VideoMeta';
 import { VideoPlayer } from '@/components/Video/VideoPlayer';
 import { VideoProgressBar } from '@/components/Video/VideoProgressBar';
-import { getCourseById, getFlattenedLessons, getLessonById, getLessonProgress } from '@/lib/courseData';
+import { getCourseById, getCourses, getFlattenedLessons, getLessonById, getLessonProgress } from '@/lib/courseData';
+
+export function generateStaticParams() {
+  return getCourses().flatMap((course) =>
+    getFlattenedLessons(course).map((lesson) => ({
+      subjectId: course.id,
+      videoId: String(lesson.id)
+    }))
+  );
+}
+
+export const dynamicParams = false;
 
 export default async function VideoLessonPage({
   params
